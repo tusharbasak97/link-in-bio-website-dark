@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import { withBasePath } from '@/lib/site';
 import './globals.css';
 
 const plusJakarta = localFont({
@@ -66,9 +67,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteUrl,
   },
-  manifest: '/manifest.webmanifest',
+  icons: {
+    apple: withBasePath('/apple-icon.png'),
+  },
+  manifest: withBasePath('/manifest.webmanifest'),
   other: {
-    'msapplication-config': '/browserconfig.xml',
+    'msapplication-config': withBasePath('/browserconfig.xml'),
   },
   openGraph: {
     type: 'profile',
@@ -123,7 +127,7 @@ export default function RootLayout({
     >
       <head>
         <meta name="color-scheme" content="dark" />
-        <link rel="author" href="/humans.txt" />
+        <link rel="author" href={withBasePath('/humans.txt')} />
       </head>
       <body className="antialiased selection:bg-(--accent-primary) selection:text-(--on-accent)">
         {children}

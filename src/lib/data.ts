@@ -3,6 +3,7 @@ import {
   PortfolioProjectItem,
   ProfileData,
 } from './types';
+import { withBasePath } from './site';
 
 export const TUSHAR_PROFILE: ProfileData = {
   name: 'Tushar Basak',
@@ -17,8 +18,8 @@ export const TUSHAR_PROFILE: ProfileData = {
   linkedinUrl: 'https://bit.ly/basaklinkedin',
   githubUrl: 'https://bit.ly/basakgithub',
   portfolioUrl: 'https://tusharbasak.vercel.app/',
-  resumeUrl: '/docs/tushar-basak-resume.pdf',
-  avatarUrl: '/images/hero-sm.webp',
+  resumeUrl: withBasePath('/docs/tushar-basak-resume.pdf'),
+  avatarUrl: withBasePath('/images/hero-sm.webp'),
   bioPageUrl: 'https://tusharbasak97.github.io/link-in-bio-website-dark/',
   highlights: [
     'MCA · 8.92 CGPA',
@@ -118,7 +119,7 @@ export const DIRECT_LINKS: DirectLinkItem[] = [
     subtitle:
       'Download full PDF resume — Cybersecurity Analysis, Networking & Web Dev.',
     displayUrl: 'tushar-basak-resume.pdf',
-    url: '/docs/tushar-basak-resume.pdf',
+    url: withBasePath('/docs/tushar-basak-resume.pdf'),
     category: 'credentials',
     badge: 'PDF',
     iconKey: 'file-text',
@@ -130,7 +131,7 @@ export const DIRECT_LINKS: DirectLinkItem[] = [
     subtitle:
       'Tata Strive | SAP India — Cybersecurity Trainee verified credential.',
     displayUrl: 'tata-strive-certificate.pdf',
-    url: '/docs/tata-strive-cybersecurity-certificate.pdf',
+    url: withBasePath('/docs/tata-strive-cybersecurity-certificate.pdf'),
     category: 'credentials',
     badge: 'Verified',
     iconKey: 'shield',
@@ -145,8 +146,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
     category: 'Security Tool',
     description:
       'Cryptographically strong password generator featuring entropy calculation, XKCD passphrases, and sanitization modes.',
-    posterUrl: '/images/portfolio/password-generator-poster.webp',
-    videoUrl: '/images/portfolio/password-generator.webm',
+    posterUrl: withBasePath('/images/portfolio/password-generator-poster.webp'),
+    videoUrl: withBasePath('/images/portfolio/password-generator.webm'),
     liveUrl: 'https://pass-g-kohl.vercel.app',
     liveLabel: 'pass-g-kohl.vercel.app',
     githubUrl: 'https://github.com/tusharbasak97/passG',
@@ -158,8 +159,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
     category: 'Productivity App',
     description:
       'Productivity web app combining task tracking with a Pomodoro focus timer for deep-work sessions.',
-    posterUrl: '/images/portfolio/todopomo-poster.webp',
-    videoUrl: '/images/portfolio/todopomo.webm',
+    posterUrl: withBasePath('/images/portfolio/todopomo-poster.webp'),
+    videoUrl: withBasePath('/images/portfolio/todopomo.webm'),
     liveUrl: 'https://tusharbasak97.github.io/todopomo/',
     liveLabel: 'tusharbasak97.github.io/todopomo',
     githubUrl: 'https://github.com/tusharbasak97/todopomo',
@@ -171,8 +172,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
     category: 'E-Commerce',
     description:
       'Spiritual e-commerce platform dedicated to authentic Vedic beads crafted with a dark luxury aesthetic.',
-    posterUrl: '/images/portfolio/bvdb-poster.webp',
-    videoUrl: '/images/portfolio/bvdb.webm',
+    posterUrl: withBasePath('/images/portfolio/bvdb-poster.webp'),
+    videoUrl: withBasePath('/images/portfolio/bvdb.webm'),
     liveUrl: 'https://bvdb.vercel.app/',
     liveLabel: 'bvdb.vercel.app',
     githubUrl: 'https://github.com/tusharbasak97/bvdb',
@@ -184,8 +185,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
     category: 'D2C E-Commerce',
     description:
       'High-conversion health-tech storefront featuring crisp product storytelling and interactive UI components.',
-    posterUrl: '/images/portfolio/vayu-azure-poster.webp',
-    videoUrl: '/images/portfolio/vayu-azure.webm',
+    posterUrl: withBasePath('/images/portfolio/vayu-azure-poster.webp'),
+    videoUrl: withBasePath('/images/portfolio/vayu-azure.webm'),
     liveUrl: 'https://vayu-azure.vercel.app/',
     liveLabel: 'vayu-azure.vercel.app',
     accentOklch: 'oklch(0.82 0.20 158)',
@@ -196,8 +197,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
     category: 'B2B Platform',
     description:
       'Industrial trading web platform featuring structured product categories tailored for B2B enterprise clients.',
-    posterUrl: '/images/portfolio/st-plum-poster.webp',
-    videoUrl: '/images/portfolio/st-plum.webm',
+    posterUrl: withBasePath('/images/portfolio/st-plum-poster.webp'),
+    videoUrl: withBasePath('/images/portfolio/st-plum.webm'),
     liveUrl: 'https://st-plum.vercel.app/',
     liveLabel: 'st-plum.vercel.app',
     accentOklch: 'oklch(0.72 0.24 286)',
@@ -208,8 +209,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
     category: 'Web Game',
     description:
       'Responsive browser game featuring clean visual feedback and snappy interactive gameplay mechanics.',
-    posterUrl: '/images/portfolio/tic-tac-toe-poster.webp',
-    videoUrl: '/images/portfolio/tic-tac-toe.webm',
+    posterUrl: withBasePath('/images/portfolio/tic-tac-toe-poster.webp'),
+    videoUrl: withBasePath('/images/portfolio/tic-tac-toe.webm'),
     liveUrl: 'https://tusharbasak97.github.io/tic-tac-toe/',
     liveLabel: 'tusharbasak97.github.io/tic-tac-toe',
     githubUrl: 'https://github.com/tusharbasak97/tic-tac-toe',
