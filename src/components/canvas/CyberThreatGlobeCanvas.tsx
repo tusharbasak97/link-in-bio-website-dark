@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef } from 'react';
+import { Fragment, type RefObject, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
@@ -9,7 +9,7 @@ import { ThemePreset } from '@/lib/types';
 interface SceneProps {
   theme: ThemePreset;
   animate: boolean;
-  pointerOffset: React.MutableRefObject<{ x: number; y: number }>;
+  pointerOffset: RefObject<{ x: number; y: number }>;
 }
 
 const CYBER_GRID_VERTEX = /* glsl */ `
@@ -116,15 +116,19 @@ function CyberFloorMesh({ theme, animate, pointerOffset }: SceneProps) {
 
   useEffect(() => {
     if (!shaderRef.current) return;
-    shaderRef.current.uniforms.uColorA.value.set(theme.threePrimaryHex);
-    shaderRef.current.uniforms.uColorB.value.set(theme.threeSecondaryHex);
+    const { uColorA, uColorB } = shaderRef.current.uniforms;
+    uColorA?.value.set(theme.threePrimaryHex);
+    uColorB?.value.set(theme.threeSecondaryHex);
   }, [theme]);
 
   useFrame((_, rawDelta) => {
     if (!shaderRef.current || !animate) return;
     const delta = Math.min(rawDelta, 0.05);
-    shaderRef.current.uniforms.uTime.value += delta;
-    shaderRef.current.uniforms.uPointer.value.lerp(
+    const { uTime, uPointer } = shaderRef.current.uniforms;
+    if (uTime) {
+      uTime.value += delta;
+    }
+    uPointer?.value.lerp(
       new THREE.Vector2(pointerOffset.current.x, pointerOffset.current.y),
       0.06
     );
@@ -160,8 +164,13 @@ function CyberThreatGlobe({ theme, animate, pointerOffset }: SceneProps) {
 
   const routes = useMemo<ArcRoute[]>(() => {
     return ARC_PAIRS.map(([startIdx, endIdx, lift, colorKind], idx) => {
-      const start = nodes[startIdx].pos;
-      const end = nodes[endIdx].pos;
+      const startNode = nodes[startIdx];
+      const endNode = nodes[endIdx];
+      if (!startNode || !endNode) {
+        throw new Error(`Invalid arc index pair: ${startIdx}, ${endIdx}`);
+      }
+      const start = startNode.pos;
+      const end = endNode.pos;
       const mid = start
         .clone()
         .add(end)
@@ -297,7 +306,7 @@ function CyberThreatGlobe({ theme, animate, pointerOffset }: SceneProps) {
   });
 
   return (
-    <group ref={tiltRigRef} position={[1.45, 0.04, 0]}>
+    <group ref={tiltRigRef} position={[0, 0.2, -0.3]}>
       {/* Main Spinning Geodesic Threat Globe */}
       <group ref={globeSpinRef}>
         {/* Dark core sphere for sharp front/back hemisphere occlusion */}
@@ -378,7 +387,7 @@ function CyberThreatGlobe({ theme, animate, pointerOffset }: SceneProps) {
                 : theme.threePrimaryHex;
 
           return (
-            <React.Fragment key={idx}>
+            <Fragment key={idx}>
               <primitive object={route.line} />
               <mesh
                 ref={(el) => {
@@ -388,7 +397,7 @@ function CyberThreatGlobe({ theme, animate, pointerOffset }: SceneProps) {
                 <sphereGeometry args={[0.038, 12, 12]} />
                 <meshBasicMaterial color={packetColor} />
               </mesh>
-            </React.Fragment>
+            </Fragment>
           );
         })}
       </group>

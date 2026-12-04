@@ -8,17 +8,16 @@
     --in-oklab: ;
     --in-oklch: ;
 
-    /* Core obsidian wide-gamut surfaces */
-    --surface-canvas: oklch(0.115 0.018 262);
-    --surface-elevated: oklch(0.165 0.022 260 / 0.72);
-    --surface-elevated-strong: oklch(0.195 0.024 260 / 0.86);
-    --surface-inset: oklch(0.135 0.018 262 / 0.88);
-    --surface-pill: oklch(0.22 0.025 258 / 0.72);
+    /* Minimal obsidian wide-gamut surfaces */
+    --surface-canvas: oklch(0.11 0.015 262);
+    --surface-elevated: oklch(0.155 0.018 260 / 0.65);
+    --surface-elevated-strong: oklch(0.18 0.02 260 / 0.86);
+    --surface-inset: oklch(0.13 0.016 262 / 0.85);
 
     /* Accessible ink tokens (>= 4.5:1 over elevated obsidian) */
     --ink-primary: oklch(0.965 0.008 255);
-    --ink-secondary: oklch(0.79 0.016 255);
-    --ink-muted: oklch(0.66 0.02 256);
+    --ink-secondary: oklch(0.78 0.014 255);
+    --ink-muted: oklch(0.66 0.018 256);
 
     /* Dynamic theme accents (default: Cyber Aurora) */
     --accent-primary: oklch(0.80 0.17 192);
@@ -26,31 +25,29 @@
     --accent-tertiary: oklch(0.84 0.19 156);
     --on-accent: oklch(0.14 0.03 210);
 
-    /* Non-text contrast borders (>= 3:1 edge readability with specular sheen) */
-    --border-subtle: oklch(0.38 0.028 260 / 0.45);
-    --border-strong: oklch(0.54 0.04 255 / 0.62);
+    /* Crisp hairline borders (>= 3:1 contrast on interactive boundaries) */
+    --border-subtle: oklch(0.40 0.02 260 / 0.34);
+    --border-strong: oklch(0.56 0.035 255 / 0.56);
     --focus-ring: oklch(0.84 0.19 192);
 
     /* Scrollbar colors */
-    --scrollbar-track: #0d1017;
+    --scrollbar-track: #090b10;
     --scrollbar-thumb: #3c465c;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     scrollbar-gutter: stable;
     accent-color: var(--accent-primary);
 
     /* Typography fluid tokens (max <= 2.5 * min for WCAG 1.4.4 zoom) */
-    --font-display: var(--font-syne), system-ui, sans-serif;
+    --font-display: var(--font-jakarta), system-ui, sans-serif;
     --font-heading: var(--font-jakarta), system-ui, sans-serif;
-    --font-body: var(--font-inter), system-ui, sans-serif;
+    --font-body: var(--font-jakarta), system-ui, sans-serif;
     --font-code: var(--font-mono), ui-monospace, monospace;
 
-    --text-hero: clamp(2.15rem, 1.35rem + 3.4vw, 4.35rem);
-    --text-manifesto: clamp(1.45rem, 1.05rem + 2.05vw, 3.05rem);
-    --text-h2: clamp(1.35rem, 1.05rem + 1.2vw, 2.2rem);
-    --text-subtitle: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
+    --text-hero: clamp(2.25rem, 1.45rem + 3.4vw, 4.5rem);
+    --text-manifesto: clamp(1.35rem, 1.02rem + 1.8vw, 2.75rem);
+    --text-h2: clamp(1.35rem, 1.05rem + 1.1vw, 2.1rem);
 
-    /* Spacing & radii */
-    --radius-bento: 1.5rem;
+    --radius-bento: 1.25rem;
     --radius-pill: 9999px;
   }
 
@@ -98,19 +95,14 @@
     background-color: var(--surface-canvas);
     background-image:
       radial-gradient(
-        850px 520px at 14% 8%,
-        color-mix(in oklab, var(--accent-primary) 16%, transparent),
+        900px 520px at 12% 6%,
+        color-mix(in oklab, var(--accent-primary) 11%, transparent),
         transparent 68%
       ),
       radial-gradient(
-        760px 480px at 86% 24%,
-        color-mix(in oklab, var(--accent-secondary) 15%, transparent),
+        820px 480px at 88% 18%,
+        color-mix(in oklab, var(--accent-secondary) 10%, transparent),
         transparent 70%
-      ),
-      radial-gradient(
-        900px 600px at 50% 92%,
-        color-mix(in oklab, var(--accent-tertiary) 10%, transparent),
-        transparent 72%
       );
     color: var(--ink-primary);
     text-align: start;
@@ -153,7 +145,6 @@
   }
 }
 
-/* Visually hidden utility (accessible to screen readers, becomes visible on focus for skip link) */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -180,7 +171,6 @@
   box-shadow: 0 12px 32px oklch(0 0 0 / 0.55);
 }
 
-/* Typography utilities */
 .font-display {
   font-family: var(--font-display);
 }
@@ -192,12 +182,12 @@
 }
 .text-hero-fluid {
   font-size: var(--text-hero);
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -0.035em;
 }
 .text-manifesto-fluid {
   font-size: var(--text-manifesto);
-  line-height: 1.18;
+  line-height: 1.22;
   letter-spacing: -0.025em;
 }
 .text-h2-fluid {
@@ -206,28 +196,21 @@
   letter-spacing: -0.02em;
 }
 
-/* Glassmorphism surfaces */
+/* Minimalist glass surfaces */
 .glass-surface {
   background: var(--surface-elevated);
   border: 1px solid var(--border-subtle);
-  box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 0.08),
-    0 18px 48px -18px oklch(0 0 0 / 0.68);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
 }
 
 .glass-surface-strong {
   background: var(--surface-elevated-strong);
   border: 1px solid var(--border-strong);
-  box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 0.12),
-    0 24px 64px -20px oklch(0 0 0 / 0.78);
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
 }
 
-/* Gradient accents with color-space progressive enhancement */
 .bg-accent-gradient {
   background: linear-gradient(
     135deg var(--in-oklch),
@@ -248,12 +231,12 @@
   color: transparent;
 }
 
-/* Scroll Progress Indicator (CSS Scroll-Driven Animation + JS fallback support) */
+/* Scroll Progress Indicator (CSS Scroll-Driven Animation + JS fallback) */
 .scroll-progress-bar {
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
-  block-size: 3px;
+  block-size: 2.5px;
   z-index: 60;
   transform-origin: 0 50%;
   transform: scaleX(var(--scroll-progress, 0));
@@ -283,152 +266,52 @@
       animation-timeline: scroll(root block);
     }
   }
+}
 
-  /* Native CSS Scroll-Driven Section Entry Effects */
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes view-reveal-up {
-      entry 0% {
-        opacity: 0.35;
-        transform: translateY(20px) scale(0.985);
-      }
-      entry 45%,
-      exit 0% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
+/* Sleek dark Link-in-Bio button rows */
+.bio-link-pill {
+  background: oklch(0.165 0.022 252 / 0.78);
+  border: 1px solid oklch(0.38 0.025 245 / 0.34);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.04),
+    0 6px 18px oklch(0 0 0 / 0.28);
+  transition:
+    transform 0.16s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
 
-    .scroll-view-reveal {
-      animation: view-reveal-up auto linear both;
-      animation-timeline: view(block);
-    }
+@media (hover: hover) {
+  .bio-link-pill:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in oklab, var(--accent-primary) 55%, white 18%);
+    background: oklch(0.205 0.032 232 / 0.9);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.06),
+      0 10px 26px oklch(0 0 0 / 0.42);
   }
 }
 
-/* Symmetrical 3-column Subgrid for Tushar's Links & Portfolio Projects */
-.links-subgrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-auto-rows: auto;
-  gap: 1.125rem;
+.bio-link-pill:active {
+  transform: translateY(0);
 }
 
-@media (min-width: 640px) {
-  .links-subgrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .links-subgrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: minmax(40px, auto) minmax(84px, 1fr) minmax(36px, auto);
-    row-gap: 1rem;
-    column-gap: 1.25rem;
-  }
-}
-
-.bento-card {
-  container: bento-card / inline-size;
-  position: relative;
-  border-radius: var(--radius-bento);
-  display: grid;
-  /* Same-cascade fallback before subgrid */
-  grid-template-rows: auto 1fr auto;
-  row-gap: 0.875rem;
-  min-inline-size: 0;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-@media (min-width: 1024px) {
-  .bento-card {
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: inherit;
-  }
-}
-
-/* Container-query adaptive styling inside each Bento Card */
-.bento-card-title {
-  font-size: clamp(1.06rem, 0.94rem + 1.15cqi, 1.52rem);
-  line-height: 1.22;
-}
-
-.bento-wide-split {
-  display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
-}
-
-@container bento-card (inline-size > 380px) {
-  .bento-wide-split {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-  }
-}
-
-/* Bitly Analytics subgrid alignment for KPI cards */
-.analytics-kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-@media (min-width: 640px) {
-  .analytics-kpi-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.analytics-kpi-card {
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: auto 1fr auto;
-  grid-template-rows: subgrid;
-  gap: 0.25rem;
-}
-
-/* Stretched card link accessibility pattern (from Modern Web Guidance) */
-.bento-card:has(a.card-primary-link) a.card-primary-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: 1;
-}
-
-.bento-card:has(a.card-primary-link) :is(button, a:not(.card-primary-link)) {
-  position: relative;
-  z-index: 2;
-}
-
-.bento-card:has(a.card-primary-link:focus-visible) {
-  outline: 2.5px solid var(--focus-ring);
-  outline-offset: 3px;
-}
-
-.bento-card a.card-primary-link:focus-visible {
-  outline: none;
-}
-
-/* Native <dialog> modal rules (per Modern Web Guidance) */
+/* Native <dialog> modal rules */
 dialog.studio-dialog {
   margin: auto;
-  max-inline-size: min(36rem, calc(100dvw - 2rem));
+  max-inline-size: min(38rem, calc(100dvw - 2rem));
   inline-size: 100%;
   max-block-size: calc(100dvh - 2rem);
   overflow-y: auto;
-  border-radius: 1.5rem;
+  border-radius: 1.25rem;
   padding: 0;
   border: 1px solid var(--border-strong);
-  background: oklch(0.155 0.024 260 / 0.94);
+  background: oklch(0.145 0.02 260 / 0.96);
   color: var(--ink-primary);
   box-shadow: 0 32px 96px oklch(0 0 0 / 0.85);
-  backdrop-filter: blur(28px) saturate(165%);
-  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
 }
 
 dialog.studio-dialog[open] {
@@ -443,75 +326,21 @@ dialog.studio-dialog:modal {
 dialog.studio-dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: oklch(0.06 0.015 262 / 0.76);
+  background: oklch(0.06 0.015 262 / 0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
 
-/* Accessible form controls & coarse pointer ergonomics */
-.studio-input {
-  font: inherit;
-  font-size: max(1rem, 1em);
-  min-block-size: 48px;
-  border-radius: 0.875rem;
-  background: var(--surface-inset);
-  color: var(--ink-primary);
-  border: 1px solid var(--border-strong);
-  padding-inline: 1rem;
-  padding-block: 0.625rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.studio-input:user-invalid {
-  border-color: oklch(0.72 0.22 22);
-}
-
 @media (pointer: coarse) {
-  .studio-input,
   .touch-target {
-    min-block-size: 52px;
-  }
-}
-
-/* Efficient background processing for off-screen heavy sections */
-.offscreen-defer {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
-}
-
-/* Subtle decorative noise + dot grid background helper */
-.bg-subtle-grid {
-  background-image: radial-gradient(
-    circle,
-    oklch(0.75 0.02 255 / 0.11) 1px,
-    transparent 1px
-  );
-  background-size: 24px 24px;
-}
-
-/* Hover shimmer / glow strictly guarded for hover-capable devices */
-@media (hover: hover) {
-  .bento-card:hover {
-    border-color: var(--border-strong);
-    box-shadow:
-      inset 0 1px 0 oklch(1 0 0 / 0.14),
-      0 22px 54px -18px color-mix(in oklab, var(--card-accent, var(--accent-primary)) 32%, oklch(0 0 0));
-  }
-}
-
-/* Reduced motion & Forced Colors Mode support */
-@media (prefers-reduced-motion: reduce) {
-  .scroll-view-reveal {
-    animation: none;
-    opacity: 1;
-    transform: none;
+    min-block-size: 48px;
   }
 }
 
 @media (forced-colors: active) {
   .glass-surface,
   .glass-surface-strong,
-  .bento-card,
+  .bio-link-pill,
   dialog.studio-dialog {
     background: Canvas;
     color: CanvasText;

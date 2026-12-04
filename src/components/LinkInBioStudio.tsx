@@ -1,110 +1,130 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import {
   DIRECT_LINKS,
   PORTFOLIO_PROJECTS,
   TUSHAR_PROFILE,
 } from '@/lib/data';
 import { THEME_PRESETS } from '@/lib/themes';
-import { PortfolioProjectItem, ThemePresetId } from '@/lib/types';
+import { ThemePresetId } from '@/lib/types';
 import {
   SmoothScrollProvider,
   useSmoothScroll,
 } from '@/components/providers/SmoothScrollProvider';
+import { HeroCanvasWrapper } from '@/components/canvas/HeroCanvasWrapper';
 import { ProfileHeader } from '@/components/hero/ProfileHeader';
-import { ScrollManifesto } from '@/components/hero/ScrollManifesto';
 import { LinksHubSection } from '@/components/bento/LinksHubSection';
-import { SocialDock } from '@/components/dock/SocialDock';
 import { ShareQrDialog } from '@/components/dialogs/ShareQrDialog';
-import { MediaPreviewDialog } from '@/components/dialogs/MediaPreviewDialog';
 
 const THEME_STORAGE_KEY = 'tushar-bio-theme-v1';
+const THEME_EVENT = 'tushar-theme-change';
+
+function subscribeTheme(callback: () => void) {
+  window.addEventListener('storage', callback);
+  window.addEventListener(THEME_EVENT, callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener(THEME_EVENT, callback);
+  };
+}
+
+function getThemeSnapshot(): ThemePresetId {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY) as ThemePresetId | null;
+    if (saved && THEME_PRESETS[saved]) {
+      return saved;
+    }
+  } catch {
+    // Ignore storage restrictions
+  }
+  return 'aurora';
+}
+
+function getThemeServerSnapshot(): ThemePresetId {
+  return 'aurora';
+}
 
 function LinkInBioContent() {
   const { prefersReducedMotion } = useSmoothScroll();
 
-  const [themeId, setThemeId] = useState<ThemePresetId>('aurora');
-  const [qrOpen, setQrOpen] = useState(false);
-  const [previewProject, setPreviewProject] =
-    useState<PortfolioProjectItem | null>(null);
-  const [hydrated, setHydrated] = useState(false);
+  const themeId = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot
+  );
 
-  useEffect(() => {
-    try {
-      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) as
-        | ThemePresetId
-        | null;
-      if (savedTheme && THEME_PRESETS[savedTheme]) {
-        setThemeId(savedTheme);
-      }
-    } catch {
-      // Ignore storage restriction
-    } finally {
-      setHydrated(true);
-    }
-  }, []);
+  const [qrOpen, setQrOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.themePreset = themeId;
-    if (hydrated) {
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, themeId);
-      } catch {
-        // Ignore
-      }
+  }, [themeId]);
+
+  const handleSelectTheme = useCallback((nextId: ThemePresetId) => {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, nextId);
+      window.dispatchEvent(new Event(THEME_EVENT));
+    } catch {
+      document.documentElement.dataset.themePreset = nextId;
     }
-  }, [themeId, hydrated]);
+  }, []);
 
   const activeTheme = THEME_PRESETS[themeId];
 
   return (
-    <div className="relative min-h-dvh">
+    <div className="relative min-h-dvh w-full">
       <a href="#main-content" className="skip-link visually-hidden">
-        Skip to main content
+        Skip to links
       </a>
 
-      <ProfileHeader
-        profile={TUSHAR_PROFILE}
-        theme={activeTheme}
-        onSelectTheme={setThemeId}
-        onOpenQrDialog={() => setQrOpen(true)}
-        prefersReducedMotion={prefersReducedMotion}
-      />
-
-      <main id="main-content" tabIndex={-1}>
-        <ScrollManifesto theme={activeTheme} />
-
-        <LinksHubSection
-          directLinks={DIRECT_LINKS}
-          projects={PORTFOLIO_PROJECTS}
+      {/* Full-Viewport 3D Cyber Threat Globe Ambient Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      >
+        <HeroCanvasWrapper
+          theme={activeTheme}
           prefersReducedMotion={prefersReducedMotion}
-          onPreviewProject={setPreviewProject}
         />
-      </main>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(9,11,16,0.38)_0%,rgba(9,11,16,0.82)_72%,rgba(9,11,16,0.94)_100%)]" />
+      </div>
 
-      <footer className="mx-auto max-w-[1320px] px-4 pb-28 pt-10 sm:px-6 lg:px-10">
-        <div className="glass-surface flex flex-col items-center justify-between gap-3 rounded-2xl px-6 py-4 text-xs text-[var(--ink-muted)] sm:flex-row">
-          <p>
-            © 2026{' '}
-            <a
-              href={TUSHAR_PROFILE.portfolioUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-[var(--ink-primary)] underline decoration-[var(--accent-primary)] underline-offset-4 hover:text-[var(--accent-primary)]"
-            >
-              {TUSHAR_PROFILE.name}
-            </a>{' '}
-            ({TUSHAR_PROFILE.alternateName}) · Cybersecurity Analyst &amp; Web
-            Developer
-          </p>
-          <p className="font-code text-[11px] text-[var(--ink-secondary)]">
-            {activeTheme.name} · All Links Hub
-          </p>
+      {/* Centered Link-in-Bio Card */}
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="relative z-10 flex min-h-dvh w-full items-center justify-center px-0 py-0 sm:px-6 sm:py-10"
+      >
+        <div className="glass-surface-strong min-h-dvh w-full px-5 py-7 shadow-[0_24px_80px_oklch(0_0_0/0.62)] sm:min-h-0 sm:max-w-[540px] sm:rounded-[18px] sm:px-10 sm:py-9">
+          <ProfileHeader
+            profile={TUSHAR_PROFILE}
+            theme={activeTheme}
+            onSelectTheme={handleSelectTheme}
+            onOpenQrDialog={() => setQrOpen(true)}
+            prefersReducedMotion={prefersReducedMotion}
+          />
+
+          <LinksHubSection
+            directLinks={DIRECT_LINKS}
+            projects={PORTFOLIO_PROJECTS}
+          />
+
+          <footer className="mt-7 border-t border-white/10 pt-5 text-center">
+            <p className="text-xs text-(--ink-muted)">
+              © 2026{' '}
+              <a
+                href={TUSHAR_PROFILE.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-(--ink-secondary) transition hover:text-(--ink-primary)"
+              >
+                {TUSHAR_PROFILE.name}
+              </a>{' '}
+              · {TUSHAR_PROFILE.location}
+            </p>
+          </footer>
         </div>
-      </footer>
-
-      <SocialDock onOpenQr={() => setQrOpen(true)} />
+      </main>
 
       <ShareQrDialog
         open={qrOpen}
@@ -112,11 +132,6 @@ function LinkInBioContent() {
         label={`${TUSHAR_PROFILE.name} Portfolio`}
         theme={activeTheme}
         onClose={() => setQrOpen(false)}
-      />
-
-      <MediaPreviewDialog
-        project={previewProject}
-        onClose={() => setPreviewProject(null)}
       />
     </div>
   );

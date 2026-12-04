@@ -1,0 +1,16 @@
+/* TEAM */
+Creator & Developer: Tushar Basak (CyberBasak)
+Role: Cybersecurity Analyst & Web Developer
+Site: https://tusharbasak.vercel.app/
+GitHub: https://github.com/tusharbasak97
+LinkedIn: https://www.linkedin.com/in/tusharbasak97/
+TryHackMe: https://tryhackme.com/p/tusharbasak97
+Contact: tusharbasak97@gmail.com
+Location: India
+
+/* SITE */
+Last update: 2026-12-04
+Language: English
+Standards: HTML5, CSS Grid & Subgrid, Container Queries, OKLCH, WCAG 2.2 AA, JSON-LD, RFC 9116 security.txt, llms.txt
+Components: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Three.js (R3F), GSAP (SplitType + ScrollTrigger), Framer Motion, Lenis
+Fonts: Plus Jakarta Sans, JetBrains Mono (Self-hosted WOFF2)

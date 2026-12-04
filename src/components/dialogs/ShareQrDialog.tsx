@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Check, Copy, Download, Share2, X } from 'lucide-react';
 import { ThemePreset } from '@/lib/types';
 import { QrSvg } from '@/components/ui/QrSvg';

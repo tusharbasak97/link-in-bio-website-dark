@@ -71,6 +71,7 @@ export function SmoothScrollProvider({
         window.removeEventListener('resize', updateProgress);
       };
     }
+    return undefined;
   }, []);
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SplitType from 'split-type';
@@ -69,8 +69,8 @@ export function ScrollManifesto({ theme }: { theme: ThemePreset }) {
         ease: 'none',
         scrollTrigger: {
           trigger: triggerEl,
-          start: 'top 84%',
-          end: 'bottom 45%',
+          start: 'top 90%',
+          end: 'top 38%',
           scrub: 0.45,
         },
       });
@@ -86,32 +86,21 @@ export function ScrollManifesto({ theme }: { theme: ThemePreset }) {
     <section
       ref={sectionRef}
       aria-labelledby="manifesto-heading"
-      className="mx-auto w-full max-w-[1320px] px-4 py-10 sm:px-6 sm:py-12 lg:px-10 lg:py-14"
+      className="w-full border-b border-white/10 px-5 py-12 sm:px-8 sm:py-16 lg:px-14 xl:px-20 2xl:px-24"
     >
-      <div className="glass-surface relative overflow-hidden rounded-[2rem] px-6 py-7 sm:px-10 sm:py-10 lg:px-12">
-        <div className="mb-3.5 flex items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="bg-accent-gradient inline-block h-1.5 w-8 rounded-full"
-          />
-          <h2
-            id="manifesto-heading"
-            className="font-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-primary)]"
-          >
-            Security-First Engineering
-          </h2>
-        </div>
+      <h2 id="manifesto-heading" className="visually-hidden">
+        Engineering Philosophy
+      </h2>
 
-        <p className="visually-hidden">{FULL_MANIFESTO}</p>
+      <p className="visually-hidden">{FULL_MANIFESTO}</p>
 
-        <p
-          ref={textRef}
-          aria-hidden="true"
-          className="font-display text-manifesto-fluid font-bold tracking-tight text-[var(--ink-primary)]"
-        >
-          {FULL_MANIFESTO}
-        </p>
-      </div>
+      <p
+        ref={textRef}
+        aria-hidden="true"
+        className="font-display text-manifesto-fluid max-w-6xl font-bold tracking-tight text-(--ink-primary)"
+      >
+        {FULL_MANIFESTO}
+      </p>
     </section>
   );
 }

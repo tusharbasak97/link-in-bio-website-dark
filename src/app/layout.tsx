@@ -1,36 +1,33 @@
 import type { Metadata, Viewport } from 'next';
-import {
-  Inter,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-  Syne,
-} from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
-const syne = Syne({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-syne',
-  display: 'swap',
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
+const plusJakarta = localFont({
+  src: [
+    {
+      path: '../../public/fonts/plus-jakarta-sans.woff2',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/plus-jakarta-sans-ext.woff2',
+      style: 'normal',
+    },
+  ],
   variable: '--font-jakarta',
   display: 'swap',
 });
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const jetbrainsMono = localFont({
+  src: [
+    {
+      path: '../../public/fonts/jetbrains-mono.woff2',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/jetbrains-mono-ext.woff2',
+      style: 'normal',
+    },
+  ],
   variable: '--font-mono',
   display: 'swap',
 });
@@ -42,11 +39,12 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Tushar Basak (@tusharbasak97) — Cybersecurity Analyst & Web Developer | Links',
+    default:
+      'Tushar Basak (@tusharbasak97) — Cybersecurity Analyst & Web Developer | Links',
     template: '%s | Tushar Basak',
   },
   description:
-    'All official links for Tushar Basak (CyberBasak) — Cybersecurity Analyst & Web Developer. Portfolio, LinkedIn, GitHub, TryHackMe, Medium, Resume, WhatsApp, PassG, TodoPomo, and live projects.',
+    'All official links for Tushar Basak (CyberBasak) — Cybersecurity Analyst & Web Developer. Portfolio, LinkedIn, GitHub, TryHackMe, Medium, Resume, WhatsApp, and live projects.',
   applicationName: 'Tushar Basak — Link in Bio',
   authors: [{ name: 'Tushar Basak', url: 'https://tusharbasak.vercel.app/' }],
   creator: 'Tushar Basak',
@@ -68,6 +66,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteUrl,
   },
+  manifest: '/manifest.webmanifest',
+  other: {
+    'msapplication-config': '/browserconfig.xml',
+  },
   openGraph: {
     type: 'profile',
     firstName: 'Tushar',
@@ -82,7 +84,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tushar Basak (@tusharbasak97) — Cybersecurity Analyst & Web Developer',
+    title:
+      'Tushar Basak (@tusharbasak97) — Cybersecurity Analyst & Web Developer',
     description:
       'Portfolio, LinkedIn, GitHub, TryHackMe, Medium, Resume, and live web & security projects by Tushar Basak.',
     creator: '@tusharbasak97',
@@ -115,13 +118,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
       data-theme-preset="aurora"
     >
       <head>
         <meta name="color-scheme" content="dark" />
+        <link rel="author" href="/humans.txt" />
       </head>
-      <body className="antialiased selection:bg-[var(--accent-primary)] selection:text-[var(--on-accent)]">
+      <body className="antialiased selection:bg-(--accent-primary) selection:text-(--on-accent)">
         {children}
       </body>
     </html>

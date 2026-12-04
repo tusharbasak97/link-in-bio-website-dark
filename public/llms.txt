@@ -1,0 +1,39 @@
+# Tushar Basak (@tusharbasak97) — Link in Bio
+
+> Official link-in-bio and portfolio hub for Tushar Basak (CyberBasak) — Cybersecurity Analyst & Web Developer based in India.
+
+## Identity
+
+- **Name**: Tushar Basak (CyberBasak)
+- **Role**: Cybersecurity Analyst & Web Developer
+- **Specialties**: SOC Operations, Penetration Testing, Vulnerability Management, Network Security, React, Next.js, TypeScript, Python, Bash
+- **Education**: Master of Computer Applications (MCA), Manipal University Jaipur (8.92 CGPA)
+- **Certification**: Cybersecurity Trainee — Tata Strive | SAP India
+- **Location**: India
+- **Email**: tusharbasak97@gmail.com
+
+## Primary Links
+
+- [Main Portfolio Website](https://tusharbasak.vercel.app/): Full interactive portfolio, timeline, certifications, and case studies
+- [LinkedIn](https://bit.ly/basaklinkedin): Professional profile and work experience
+- [GitHub](https://bit.ly/basakgithub): Open-source security tools and full-stack web applications
+- [TryHackMe](https://tryhackme.com/p/tusharbasak97): Offensive security, blue-team SOC labs, and CTF profile
+- [Medium](https://medium.com/@tusharbasak97/): Technical articles on cybersecurity and web engineering
+- [WhatsApp](https://wa.link/pwvy3u): Direct messaging link
+- [Resume (PDF)](https://tusharbasak97.github.io/link-in-bio-website-dark/docs/tushar-basak-resume.pdf): Full CV
+- [Cybersecurity Certificate (PDF)](https://tusharbasak97.github.io/link-in-bio-website-dark/docs/tata-strive-cybersecurity-certificate.pdf): Tata Strive | SAP India credential
+
+## Portfolio Projects
+
+- [PassG — Password Generator](https://pass-g-kohl.vercel.app): Cryptographically strong password generator with entropy analysis and XKCD passphrases ([Source](https://github.com/tusharbasak97/passG))
+- [TodoPomo](https://tusharbasak97.github.io/todopomo/): Task manager combined with a Pomodoro focus timer ([Source](https://github.com/tusharbasak97/todopomo))
+- [BVDB](https://bvdb.vercel.app/): Dark luxury spiritual e-commerce platform ([Source](https://github.com/tusharbasak97/bvdb))
+- [The Vayu Project](https://vayu-azure.vercel.app/): D2C health-tech storefront
+- [Sapna Trading](https://st-plum.vercel.app/): Industrial B2B trading platform
+- [Tic-Tac-Toe](https://tusharbasak97.github.io/tic-tac-toe/): Interactive browser game ([Source](https://github.com/tusharbasak97/tic-tac-toe))
+
+## Optional
+
+- [Full LLM Context](/llms-full.txt): Detailed project descriptions, credentials, and security contact metadata
+- [Security Contact](/.well-known/security.txt): RFC 9116 vulnerability disclosure policy
+- [Sitemap](/sitemap.xml): XML sitemap

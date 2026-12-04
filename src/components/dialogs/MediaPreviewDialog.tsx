@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { ArrowUpRight, Film, X } from 'lucide-react';
 import { PortfolioProjectItem } from '@/lib/types';
 import { GitHubIcon } from '@/components/ui/BrandIcons';
