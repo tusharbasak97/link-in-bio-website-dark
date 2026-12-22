@@ -5,7 +5,8 @@ export const dynamic = 'force-static';
 export default function robots(): MetadataRoute.Robots {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    'https://tusharbasak97.github.io/link-in-bio-website-dark';
+    'https://tusharbasak97.github.io/link-in-bio-website-dark/';
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
   return {
     rules: [
       {
@@ -13,7 +14,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${normalizedBase}sitemap.xml`,
     host: 'https://tusharbasak97.github.io',
   };
 }

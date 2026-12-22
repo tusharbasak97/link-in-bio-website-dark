@@ -128,8 +128,8 @@ function LinkInBioContent() {
 
       <ShareQrDialog
         open={qrOpen}
-        url={TUSHAR_PROFILE.portfolioUrl}
-        label={`${TUSHAR_PROFILE.name} Portfolio`}
+        url={TUSHAR_PROFILE.bioPageUrl}
+        label={`${TUSHAR_PROFILE.name} Link in Bio`}
         theme={activeTheme}
         onClose={() => setQrOpen(false)}
       />

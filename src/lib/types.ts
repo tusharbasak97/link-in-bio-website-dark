@@ -14,8 +14,6 @@ export interface ThemePreset {
   swatchGradient: string;
 }
 
-export type LinkCategory = 'all' | 'social' | 'projects' | 'credentials';
-
 export type LinkIconKey =
   | 'linkedin'
   | 'github'
@@ -38,7 +36,6 @@ export interface DirectLinkItem {
   iconKey: LinkIconKey;
   accentOklch: string;
   featured?: boolean;
-  download?: boolean;
 }
 
 export interface PortfolioProjectItem {

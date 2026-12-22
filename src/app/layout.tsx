@@ -92,7 +92,6 @@ export const metadata: Metadata = {
       'Tushar Basak (@tusharbasak97) — Cybersecurity Analyst & Web Developer',
     description:
       'Portfolio, LinkedIn, GitHub, TryHackMe, Medium, Resume, and live web & security projects by Tushar Basak.',
-    creator: '@tusharbasak97',
   },
   robots: {
     index: true,

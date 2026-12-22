@@ -15,8 +15,8 @@ export const TUSHAR_PROFILE: ProfileData = {
   location: 'India · UTC+5:30',
   email: 'tusharbasak97@gmail.com',
   whatsappUrl: 'https://wa.link/pwvy3u',
-  linkedinUrl: 'https://bit.ly/basaklinkedin',
-  githubUrl: 'https://bit.ly/basakgithub',
+  linkedinUrl: 'https://www.linkedin.com/in/tusharbasak97/',
+  githubUrl: 'https://github.com/tusharbasak97/',
   portfolioUrl: 'https://tusharbasak.vercel.app/',
   resumeUrl: withBasePath('/docs/tushar-basak-resume.pdf'),
   avatarUrl: withBasePath('/images/hero-sm.webp'),
@@ -48,7 +48,7 @@ export const DIRECT_LINKS: DirectLinkItem[] = [
     subtitle:
       'Connect professionally, view IT & security experience, or reach out to hire.',
     displayUrl: 'linkedin.com/in/tusharbasak97',
-    url: 'https://bit.ly/basaklinkedin',
+    url: 'https://www.linkedin.com/in/tusharbasak97/',
     category: 'social',
     badge: 'Hire Me',
     iconKey: 'linkedin',
@@ -61,7 +61,7 @@ export const DIRECT_LINKS: DirectLinkItem[] = [
     subtitle:
       'Open-source security tools, Next.js storefronts, and web applications.',
     displayUrl: 'github.com/tusharbasak97',
-    url: 'https://bit.ly/basakgithub',
+    url: 'https://github.com/tusharbasak97/',
     category: 'social',
     badge: 'Code',
     iconKey: 'github',
@@ -189,6 +189,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
     videoUrl: withBasePath('/images/portfolio/vayu-azure.webm'),
     liveUrl: 'https://vayu-azure.vercel.app/',
     liveLabel: 'vayu-azure.vercel.app',
+    githubUrl: 'https://github.com/tusharbasak97/vayu',
     accentOklch: 'oklch(0.82 0.20 158)',
   },
   {
@@ -216,49 +217,30 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
     githubUrl: 'https://github.com/tusharbasak97/tic-tac-toe',
     accentOklch: 'oklch(0.74 0.24 334)',
   },
+  {
+    id: 'project-aurastream',
+    title: 'AuraStream',
+    category: 'Audio PWA',
+    description:
+      'Zero-server local audiobook & focus audio challenge player with Float64 AudioWorklet crossfade, IndexedDB storage, and Pomodoro timer.',
+    posterUrl: '',
+    videoUrl: '',
+    liveUrl: 'https://aurastream-cyan.vercel.app/',
+    liveLabel: 'aurastream-cyan.vercel.app',
+    githubUrl: 'https://github.com/tusharbasak97/AuraStream',
+    accentOklch: 'oklch(0.78 0.16 65)',
+  },
+  {
+    id: 'project-elyvix',
+    title: 'Elyvix // Genesis',
+    category: 'Cloud & Cyber Platform',
+    description:
+      'Next-generation sovereign academy platform for Cloud Engineering, Network Automation, and Offensive Cyber Operations.',
+    posterUrl: '',
+    videoUrl: '',
+    liveUrl: 'https://elyvix.in',
+    liveLabel: 'elyvix.in',
+    githubUrl: 'https://github.com/tusharbasak97/elyvix',
+    accentOklch: 'oklch(0.84 0.16 205)',
+  },
 ];
-
-export const DOCK_SOCIAL_LINKS = [
-  {
-    id: 'dock-linkedin',
-    label: 'LinkedIn',
-    handle: 'tusharbasak97',
-    url: 'https://bit.ly/basaklinkedin',
-  },
-  {
-    id: 'dock-github',
-    label: 'GitHub',
-    handle: 'tusharbasak97',
-    url: 'https://bit.ly/basakgithub',
-  },
-  {
-    id: 'dock-tryhackme',
-    label: 'TryHackMe',
-    handle: 'tusharbasak97',
-    url: 'https://tryhackme.com/p/tusharbasak97',
-  },
-  {
-    id: 'dock-medium',
-    label: 'Medium',
-    handle: '@tusharbasak97',
-    url: 'https://medium.com/@tusharbasak97/',
-  },
-  {
-    id: 'dock-whatsapp',
-    label: 'WhatsApp',
-    handle: 'Direct Chat',
-    url: 'https://wa.link/pwvy3u',
-  },
-  {
-    id: 'dock-email',
-    label: 'Email',
-    handle: 'tusharbasak97@gmail.com',
-    url: 'mailto:tusharbasak97@gmail.com',
-  },
-  {
-    id: 'dock-portfolio',
-    label: 'Portfolio',
-    handle: 'tusharbasak.vercel.app',
-    url: 'https://tusharbasak.vercel.app/',
-  },
-] as const;

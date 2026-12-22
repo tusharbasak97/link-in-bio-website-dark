@@ -4,3 +4,6 @@ Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en
 Canonical: https://tusharbasak97.github.io/link-in-bio-website-dark/.well-known/security.txt
 Policy: https://tusharbasak.vercel.app/#contact
+
+# RFC 9116 security contact metadata for Tushar Basak (@tusharbasak97)
+# Canonical URL: https://tusharbasak97.github.io/link-in-bio-website-dark/.well-known/security.txt

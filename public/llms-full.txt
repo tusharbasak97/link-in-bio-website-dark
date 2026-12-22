@@ -5,7 +5,9 @@
 Tushar Basak (also known as CyberBasak) is a Cybersecurity Analyst and Web Developer bridging defensive security infrastructure with modern full-stack web applications.
 
 - **Canonical Bio Page**: https://tusharbasak97.github.io/link-in-bio-website-dark/
-- **Main Portfolio**: https://tusharbasak.vercel.app/
+- **Main Portfolio**: https://tusharbasak.vercel.app/ (Shortlink: https://bit.ly/tusharwebsite)
+- **Resume (PDF)**: https://tusharbasak.vercel.app/assets/resume.pdf (Shortlink: https://bit.ly/basakcv)
+- **Tata Strive Certificate (PDF)**: https://tusharbasak.vercel.app/assets/Strive.pdf (Shortlink: https://bit.ly/4fPXOYz)
 - **Email**: tusharbasak97@gmail.com
 - **WhatsApp**: https://wa.link/pwvy3u
 - **Location**: India
@@ -13,14 +15,14 @@ Tushar Basak (also known as CyberBasak) is a Cybersecurity Analyst and Web Devel
 ## Credentials & Experience
 
 - **MCA (Master of Computer Applications)** — Manipal University Jaipur (2021–2023, 8.92 CGPA)
-- **B.Sc. (Bachelor of Science)** — Swami Vivekananda Subharti University (2016–2019, Distinction)
-- **Cybersecurity Trainee** — Tata Strive | SAP India (Sep 2024)
-- **IT Support Engineer** — Secure Life HR Service Private Ltd. (LAN/WAN, VLANs, VPNs, firewall hardening, endpoint security)
-- **Technical Consultant** — Secure Life HR Service Private Ltd. (Enterprise SAP workflows and operations)
+- **B.Sc. (Bachelor of Science)** — Swami Vivekananda Subharti University (2016–2019, 68.5% Distinction)
+- **Cybersecurity Trainee** — Tata Strive | SAP India (Sep 07, 2024)
+- **IT Support Engineer** — Secure Life HR Service Private Ltd. (Oct'24 - Aug'26; LAN/WAN, VLANs, VPNs, firewall hardening, endpoint security)
+- **Technical Consultant** — Secure Life HR Service Private Ltd. (Jan'23 - May'24; Enterprise SAP workflows and operations)
 
 ## Official Profiles
 
-- **LinkedIn**: https://www.linkedin.com/in/tusharbasak97/ (Shortlink: https://bit.ly/basaklinkedin)
+- **LinkedIn**: https://www.linkedin.com/in/tusharbasak97/
 - **GitHub**: https://github.com/tusharbasak97/ (Shortlink: https://bit.ly/basakgithub)
 - **TryHackMe**: https://tryhackme.com/p/tusharbasak97
 - **Medium**: https://medium.com/@tusharbasak97/
@@ -30,7 +32,7 @@ Tushar Basak (also known as CyberBasak) is a Cybersecurity Analyst and Web Devel
 1. **PassG — Password Generator** (Security Tool)
    - Live: https://pass-g-kohl.vercel.app
    - Repo: https://github.com/tusharbasak97/passG
-   - Summary: Advanced password generator featuring entropy calculation, XKCD passphrases, and sanitization modes.
+   - Summary: Air-gapped Web Crypto credential suite (v2.0.0) featuring exact inclusion-exclusion entropy, EFF/BIP-39 passphrases, Developer Secrets, Username Studio, offline audit + HIBP, and AES-256-GCM vault.
 2. **TodoPomo** (Productivity App)
    - Live: https://tusharbasak97.github.io/todopomo/
    - Repo: https://github.com/tusharbasak97/todopomo
@@ -41,6 +43,7 @@ Tushar Basak (also known as CyberBasak) is a Cybersecurity Analyst and Web Devel
    - Summary: Spiritual commerce platform dedicated to authentic Vedic beads with a dark aesthetic.
 4. **The Vayu Project** (D2C E-Commerce)
    - Live: https://vayu-azure.vercel.app/
+   - Repo: https://github.com/tusharbasak97/vayu
    - Summary: High-conversion landing page for a health-tech D2C brand.
 5. **Sapna Trading** (B2B Platform)
    - Live: https://st-plum.vercel.app/
@@ -49,3 +52,11 @@ Tushar Basak (also known as CyberBasak) is a Cybersecurity Analyst and Web Devel
    - Live: https://tusharbasak97.github.io/tic-tac-toe/
    - Repo: https://github.com/tusharbasak97/tic-tac-toe
    - Summary: Responsive browser game with smooth interaction mechanics.
+7. **AuraStream** (Audio PWA)
+   - Live: https://aurastream-cyan.vercel.app/
+   - Repo: https://github.com/tusharbasak97/AuraStream
+   - Summary: Zero-server local audiobook & focus audio challenge player with Float64 AudioWorklet crossfade and IndexedDB storage.
+8. **Elyvix // Genesis** (Cloud & Cyber Platform)
+   - Live: https://elyvix.in
+   - Repo: https://github.com/tusharbasak97/elyvix
+   - Summary: Next-generation sovereign academy platform for Cloud Engineering, Network Automation, and Offensive Cyber Operations.

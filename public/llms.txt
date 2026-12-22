@@ -15,22 +15,24 @@
 ## Primary Links
 
 - [Main Portfolio Website](https://tusharbasak.vercel.app/): Full interactive portfolio, timeline, certifications, and case studies
-- [LinkedIn](https://bit.ly/basaklinkedin): Professional profile and work experience
-- [GitHub](https://bit.ly/basakgithub): Open-source security tools and full-stack web applications
+- [LinkedIn](https://www.linkedin.com/in/tusharbasak97/): Professional profile and work experience
+- [GitHub](https://github.com/tusharbasak97/): Open-source security tools and full-stack web applications
 - [TryHackMe](https://tryhackme.com/p/tusharbasak97): Offensive security, blue-team SOC labs, and CTF profile
 - [Medium](https://medium.com/@tusharbasak97/): Technical articles on cybersecurity and web engineering
 - [WhatsApp](https://wa.link/pwvy3u): Direct messaging link
-- [Resume (PDF)](https://tusharbasak97.github.io/link-in-bio-website-dark/docs/tushar-basak-resume.pdf): Full CV
-- [Cybersecurity Certificate (PDF)](https://tusharbasak97.github.io/link-in-bio-website-dark/docs/tata-strive-cybersecurity-certificate.pdf): Tata Strive | SAP India credential
+- [Resume (PDF)](https://tusharbasak.vercel.app/assets/resume.pdf): Full CV ([Shortlink](https://bit.ly/basakcv))
+- [Cybersecurity Certificate (PDF)](https://tusharbasak.vercel.app/assets/Strive.pdf): Tata Strive | SAP India credential ([Shortlink](https://bit.ly/4fPXOYz))
 
 ## Portfolio Projects
 
-- [PassG — Password Generator](https://pass-g-kohl.vercel.app): Cryptographically strong password generator with entropy analysis and XKCD passphrases ([Source](https://github.com/tusharbasak97/passG))
+- [PassG — Password Generator](https://pass-g-kohl.vercel.app): Air-gapped Web Crypto credential suite (v2.0.0) with EFF/BIP-39 passphrases, Developer Secrets, Username Studio, offline audit + HIBP, and AES-256-GCM vault ([Source](https://github.com/tusharbasak97/passG))
 - [TodoPomo](https://tusharbasak97.github.io/todopomo/): Task manager combined with a Pomodoro focus timer ([Source](https://github.com/tusharbasak97/todopomo))
 - [BVDB](https://bvdb.vercel.app/): Dark luxury spiritual e-commerce platform ([Source](https://github.com/tusharbasak97/bvdb))
-- [The Vayu Project](https://vayu-azure.vercel.app/): D2C health-tech storefront
+- [The Vayu Project](https://vayu-azure.vercel.app/): D2C health-tech storefront ([Source](https://github.com/tusharbasak97/vayu))
 - [Sapna Trading](https://st-plum.vercel.app/): Industrial B2B trading platform
 - [Tic-Tac-Toe](https://tusharbasak97.github.io/tic-tac-toe/): Interactive browser game ([Source](https://github.com/tusharbasak97/tic-tac-toe))
+- [AuraStream](https://aurastream-cyan.vercel.app/): Zero-server focus audio challenge & audiobook PWA ([Source](https://github.com/tusharbasak97/AuraStream))
+- [Elyvix // Genesis](https://elyvix.in): Sovereign cloud & cyber academy platform ([Source](https://github.com/tusharbasak97/elyvix))
 
 ## Optional
 

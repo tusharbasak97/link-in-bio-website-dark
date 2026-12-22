@@ -22,7 +22,9 @@ export function QrSvg({
 
   const matrix = useMemo(() => {
     try {
-      const qr = QRCode.create(value || 'https://jn.bio/janedoe', {
+      const qr = QRCode.create(
+        value || 'https://tusharbasak97.github.io/link-in-bio-website-dark/',
+        {
         errorCorrectionLevel: 'M',
       });
       const count = qr.modules.size;
