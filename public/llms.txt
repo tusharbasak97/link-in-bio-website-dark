@@ -29,7 +29,7 @@
 - [TodoPomo](https://tusharbasak97.github.io/todopomo/): Task manager combined with a Pomodoro focus timer ([Source](https://github.com/tusharbasak97/todopomo))
 - [BVDB](https://bvdb.vercel.app/): Dark luxury spiritual e-commerce platform ([Source](https://github.com/tusharbasak97/bvdb))
 - [The Vayu Project](https://vayu-azure.vercel.app/): D2C health-tech storefront ([Source](https://github.com/tusharbasak97/vayu))
-- [Sapna Trading](https://st-plum.vercel.app/): Industrial B2B trading platform
+- [Sapna Trading](https://st-plum.vercel.app/): Industrial B2B trading platform ([Source](https://github.com/tusharbasak97/st))
 - [Tic-Tac-Toe](https://tusharbasak97.github.io/tic-tac-toe/): Interactive browser game ([Source](https://github.com/tusharbasak97/tic-tac-toe))
 - [AuraStream](https://aurastream-cyan.vercel.app/): Zero-server focus audio challenge & audiobook PWA ([Source](https://github.com/tusharbasak97/AuraStream))
 - [Elyvix // Genesis](https://elyvix.in): Sovereign cloud & cyber academy platform ([Source](https://github.com/tusharbasak97/elyvix))

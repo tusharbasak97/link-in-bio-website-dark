@@ -202,6 +202,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
     videoUrl: withBasePath('/images/portfolio/st-plum.webm'),
     liveUrl: 'https://st-plum.vercel.app/',
     liveLabel: 'st-plum.vercel.app',
+    githubUrl: 'https://github.com/tusharbasak97/st',
     accentOklch: 'oklch(0.72 0.24 286)',
   },
   {

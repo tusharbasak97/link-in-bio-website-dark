@@ -47,6 +47,7 @@ Tushar Basak (also known as CyberBasak) is a Cybersecurity Analyst and Web Devel
    - Summary: High-conversion landing page for a health-tech D2C brand.
 5. **Sapna Trading** (B2B Platform)
    - Live: https://st-plum.vercel.app/
+   - Repo: https://github.com/tusharbasak97/st
    - Summary: Industrial B2B trading catalog and platform.
 6. **Tic-Tac-Toe** (Web Game)
    - Live: https://tusharbasak97.github.io/tic-tac-toe/
